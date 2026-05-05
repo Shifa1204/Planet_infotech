@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planet Infotech - The Complete Solution Point</title>
+    <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+    <script>
+        (function(){
+            emailjs.init("YOUR_PUBLIC_KEY"); // Replace with your EmailJS public key
+        })();
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black: #1a1a1a;
+            --white: #ffffff;
+            --beige: #F5F1E8;
+            --caramel: #A67C52;
+            --dark-caramel: #8B6742;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--black);
+            background-color: var(--white);
+        }
+
+        /* Navigation */
+        nav {
+            background-color: var(--black);
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            color: var(--white);
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: var(--caramel);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--caramel);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--black) 0%, var(--dark-caramel) 100%);
+            color: var(--white);
+            padding: 150px 5% 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="none"/><path d="M0 50 Q 25 25, 50 50 T 100 50" stroke="rgba(255,255,255,0.05)" fill="none" stroke-width="2"/></svg>');
+            opacity: 0.1;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero .tagline {
+            font-size: 1.5rem;
+            color: var(--beige);
+            margin-bottom: 2rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background-color: var(--caramel);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--dark-caramel);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(166, 124, 82, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--white);
+            color: var(--black);
+        }
+
+        /* Contact Quick Actions */
+        .contact-quick {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-btn {
+            padding: 0.75rem 1.5rem;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-btn:hover {
+            background-color: var(--white);
+            color: var(--black);
+            transform: translateY(-2px);
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--black);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--caramel);
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+        }
+
+        /* About Section */
+        .about {
+            background-color: var(--beige);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .about-features {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .feature-item {
+            background-color: var(--white);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--caramel);
+            transition: transform 0.3s;
+        }
+
+        .feature-item:hover {
+            transform: translateX(10px);
+        }
+
+        .feature-item h3 {
+            color: var(--caramel);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            border-top: 4px solid var(--caramel);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(166, 124, 82, 0.2);
+        }
+
+        .service-card h3 {
+            color: var(--caramel);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .service-card ul {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .service-card ul li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--beige);
+        }
+
+        .service-card ul li:before {
+            content: "✓ ";
+            color: var(--caramel);
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        /* Clients Section */
+        .clients {
+            background-color: var(--beige);
+        }
+
+        .clients-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+            align-items: center;
+        }
+
+        .client-item {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 600;
+            color: var(--black);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .client-item:hover {
+            transform: scale(1.05);
+        }
+
+        /* Booking Form Section */
+        .booking {
+            background: linear-gradient(135deg, var(--black) 0%, var(--dark-caramel) 100%);
+            color: var(--white);
+        }
+
+        .booking .section-title,
+        .booking .section-subtitle {
+            color: var(--white);
+        }
+
+        .booking-form {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--black);
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--beige);
+            border-radius: 5px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--caramel);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background-color: var(--caramel);
+            color: var(--white);
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--dark-caramel);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(166, 124, 82, 0.4);
+        }
+
+        .form-message {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 5px;
+            text-align: center;
+            display: none;
+        }
+
+        .form-message.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .form-message.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        /* Contact Section */
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .contact-card {
+            background-color: var(--beige);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .contact-card h3 {
+            color: var(--caramel);
+            margin-bottom: 1rem;
+        }
+
+        .contact-card p {
+            margin: 0.5rem 0;
+        }
+
+        .contact-card a {
+            color: var(--black);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-card a:hover {
+            color: var(--caramel);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 3rem 5%;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 1rem 0;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--beige);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--caramel);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero .tagline {
+                font-size: 1.2rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .contact-quick {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">PLANET <span>INFOTECH</span></div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#clients">Clients</a></li>
+                <li><a href="#booking">Book Service</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>The Complete Solution Point</h1>
+            <p class="tagline">Network Management & IT Solutions Excellence</p>
+            <p style="max-width: 800px; margin: 1rem auto; font-size: 1.1rem;">
+                Solving simple and complex challenges in Networking and Security Systems with professionally qualified staff
+            </p>
+            
+            <div class="contact-quick">
+                <a href="tel:9943338320" class="contact-btn">
+                    📞 Call: 99433 38320
+                </a>
+                <a href="tel:9003438320" class="contact-btn">
+                    📞 Call: 90034 38320
+                </a>
+                <a href="mailto:planetinfotechcbe@gmail.com" class="contact-btn">
+                    ✉️ Email Us
+                </a>
+                <a href="https://wa.me/919943338320" target="_blank" class="contact-btn">
+                    💬 WhatsApp
+                </a>
+            </div>
+
+            <div class="cta-buttons">
+                <a href="#booking" class="btn btn-primary">Book a Service</a>
+                <a href="#services" class="btn btn-secondary">View Services</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <h2 class="section-title">About Planet Infotech</h2>
+        <p class="section-subtitle">Your Trusted IT Solutions Partner</p>
+        
+        <div class="about-content">
+            <div class="about-text">
+                <p>Planet Infotech is a Network management platform that solves simple and complex challenges in Networking and security systems.</p>
+                <p>We are a Sole Proprietorship based firm remarkably engaged in Wholesale Trading of PC & Laptops, CCTV Cameras, Fingerprint Attendance Systems, EPABX (Intercom), Antivirus Software, and many more.</p>
+                <p>Our commitment to excellence and delivery within precise time periods has always been central to our culture, making us a trusted name in the domain.</p>
+            </div>
+            
+            <div class="about-features">
+                <div class="feature-item">
+                    <h3>🎯 Quality First</h3>
+                    <p>We care deeply about the quality of our products & services</p>
+                </div>
+                <div class="feature-item">
+                    <h3>👥 Expert Team</h3>
+                    <p>Professionally qualified staff providing best solutions</p>
+                </div>
+                <div class="feature-item">
+                    <h3>🆓 Free Inspection</h3>
+                    <p>On-site free inspection for Coimbatore clients</p>
+                </div>
+                <div class="feature-item">
+                    <h3>⚡ Quick Response</h3>
+                    <p>Fast resolution with exclusive service facility across Tamil Nadu</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <h2 class="section-title">Our Services</h2>
+        <p class="section-subtitle">Comprehensive IT Solutions for Your Business</p>
+        
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>🎥 CCTV Cameras</h3>
+                <p>Make your people and assets more secure</p>
+                <ul>
+                    <li>Analog Camera</li>
+                    <li>HD Camera (1080p)</li>
+                    <li>IP Camera</li>
+                    <li>PTZ Camera</li>
+                    <li>360° SPEED DOME</li>
+                    <li>FISH EYE Camera</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <h3>💻 Laptops & Desktops</h3>
+                <p>Powerful solutions for everyone</p>
+                <ul>
+                    <li>Professional Laptops</li>
+                    <li>Gaming PCs</li>
+                    <li>Interactive Display</li>
+                    <li>LCD, LED & FHD Monitors</li>
+                    <li>Chip Level Service</li>
+                    <li>All Accessories</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <h3>🖨️ Printers & Scanners</h3>
+                <p>Complete printing solutions</p>
+                <ul>
+                    <li>Laser Printer</li>
+                    <li>Inkjet Printer</li>
+                    <li>Thermal Printer</li>
+                    <li>Barcode Printer</li>
+                    <li>Toner Refilling</li>
+                    <li>Reconditioning</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <h3>📞 EPABX (Intercom)</h3>
+                <p>Professional communication systems</p>
+                <ul>
+                    <li>Extension Number Creation</li>
+                    <li>Program Coding</li>
+                    <li>Installation & Setup</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <h3>👆 Biometric Systems</h3>
+                <p>Advanced security solutions</p>
+                <ul>
+                    <li>Face Recognition</li>
+                    <li>Fingerprint Systems</li>
+                    <li>Card Types</li>
+                    <li>Employee Attendance</li>
+                    <li>Door Access System</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <h3>🔧 Additional Services</h3>
+                <p>Complete IT support</p>
+                <ul>
+                    <li>Server Configuration</li>
+                    <li>Firewall Solutions</li>
+                    <li>Networking</li>
+                    <li>AMC & ASC Maintenance</li>
+                    <li>Video Door Phone</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clients Section -->
+    <section id="clients" class="clients">
+        <h2 class="section-title">Our Valued Clients</h2>
+        <p class="section-subtitle">Trusted by Leading Organizations Across Tamil Nadu</p>
+        
+        <div class="clients-grid">
+            <div class="client-item">OYO Rooms</div>
+            <div class="client-item">KFC</div>
+            <div class="client-item">AAPM - Aaditiya Aswin Paper Mills</div>
+            <div class="client-item">Waves Music & Audio</div>
+            <div class="client-item">SASI Creative School of Architecture</div>
+            <div class="client-item">Blue Mount - Paper & Boards Ltd</div>
+            <div class="client-item">Nutra</div>
+            <div class="client-item">Numax Foods Pvt Ltd</div>
+            <div class="client-item">Kabat's</div>
+            <div class="client-item">Yuvashakti Foundation</div>
+            <div class="client-item">Centroid Engineers Pvt Ltd</div>
+            <div class="client-item">AMMA - Endurance with Efficiency</div>
+        </div>
+    </section>
+
+    <!-- Booking Form Section -->
+    <section id="booking" class="booking">
+        <h2 class="section-title">Book Our Service</h2>
+        <p class="section-subtitle">Fill in your details and we'll get back to you promptly</p>
+        
+        <form class="booking-form" id="bookingForm">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="company">Company Name</label>
+                    <input type="text" id="company" name="company">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="service">Service Required *</label>
+                <select id="service" name="service" required>
+                    <option value="">-- Select a Service --</option>
+                    <option value="CCTV Installation">CCTV Installation</option>
+                    <option value="Laptop/Desktop">Laptop/Desktop Purchase or Repair</option>
+                    <option value="Printer/Scanner">Printer/Scanner Service</option>
+                    <option value="EPABX Intercom">EPABX Intercom System</option>
+                    <option value="Biometric System">Biometric Attendance System</option>
+                    <option value="Video Door Phone">Video Door Phone</option>
+                    <option value="Networking">Networking Solutions</option>
+                    <option value="Server Configuration">Server Configuration</option>
+                    <option value="Firewall Solutions">Firewall Solutions</option>
+                    <option value="AMC/ASC">AMC/ASC Maintenance</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="preferred-date">Preferred Date</label>
+                    <input type="date" id="preferred-date" name="preferred_date">
+                </div>
+                <div class="form-group">
+                    <label for="preferred-time">Preferred Time</label>
+                    <input type="time" id="preferred-time" name="preferred_time">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Additional Details</label>
+                <textarea id="message" name="message" placeholder="Please describe your requirements..."></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">Submit Booking Request</button>
+
+            <div class="form-message" id="formMessage"></div>
+        </form>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2 class="section-title">Contact Us</h2>
+        <p class="section-subtitle">Get in Touch with Our Team</p>
+        
+        <div class="contact-info">
+            <div class="contact-card">
+                <h3>📞 Call Us</h3>
+                <p><a href="tel:9943338320">99433 38320</a></p>
+                <p><a href="tel:9003438320">90034 38320</a></p>
+            </div>
+
+            <div class="contact-card">
+                <h3>✉️ Email Us</h3>
+                <p><a href="mailto:planetinfotechcbe@gmail.com">planetinfotechcbe@gmail.com</a></p>
+            </div>
+
+            <div class="contact-card">
+                <h3>📍 Location</h3>
+                <p>No: 76, SN Layout,<br>
+                Thomas Syrian Church Opp,<br>
+                North Covai Railway Station Road,<br>
+                Coimbatore – 641012</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <h3>PLANET <span style="color: var(--caramel);">INFOTECH</span></h3>
+            <p>The Complete Solution Point</p>
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="#clients">Clients</a>
+                <a href="#booking">Book Service</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <p style="margin-top: 2rem; color: var(--beige);">&copy; 2025 Planet Infotech. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form submission handling
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formMessage = document.getElementById('formMessage');
+            const submitBtn = this.querySelector('.submit-btn');
+            
+            // Disable submit button
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Sending...';
+            
+            // Get form data
+            const formData = {
+                from_name: document.getElementById('name').value,
+                from_email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                company: document.getElementById('company').value,
+                service: document.getElementById('service').value,
+                preferred_date: document.getElementById('preferred-date').value,
+                preferred_time: document.getElementById('preferred-time').value,
+                message: document.getElementById('message').value
+            };
+
+            // Send email using EmailJS
+            emailjs.send('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', formData)
+                .then(function(response) {
+                    console.log('SUCCESS!', response.status, response.text);
+                    formMessage.textContent = 'Thank you! Your booking request has been submitted successfully. We will contact you soon.';
+                    formMessage.className = 'form-message success';
+                    formMessage.style.display = 'block';
+                    
+                    // Reset form
+                    document.getElementById('bookingForm').reset();
+                    
+                    // Re-enable button
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Submit Booking Request';
+                }, function(error) {
+                    console.log('FAILED...', error);
+                    formMessage.textContent = 'Sorry, there was an error submitting your request. Please try calling us directly or send an email.';
+                    formMessage.className = 'form-message error';
+                    formMessage.style.display = 'block';
+                    
+                    // Re-enable button
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Submit Booking Request';
+                });
+        });
+
+        // Hide form message after 5 seconds
+        setInterval(function() {
+            const formMessage = document.getElementById('formMessage');
+            if (formMessage.style.display === 'block') {
+                setTimeout(function() {
+                    formMessage.style.display = 'none';
+                }, 5000);
+            }
+        }, 100);
+    </script>
+</body>
+</html>
